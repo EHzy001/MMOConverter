@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCMMO Kalkulátor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MCMMO Kalkulátor</h1>
+            <p class="subtitle">Gyors szint → XP konvertáló eszköz Adminoknak</p>
+        </header>
+
+        <section class="main">
+            <div class="input-group">
+                <label for="playerName">Játékos neve</label>
+                <input type="text" id="playerName" placeholder="pl. ferike21">
+            </div>
+
+            <div class="input-group">
+                <label for="inputData">Bemeneti adatok (konzol másolata)</label>
+                <textarea id="inputData" placeholder="Ide illeszd be az mcMMO statisztika kimenetét..."></textarea>
+            </div>
+
+            <button id="calculate" onclick="calculate()">Konvertálás</button>
+
+            <div class="input-group">
+                <label for="outputData">Eredmény (másolható parancsok)</label>
+                <textarea id="outputData" readonly placeholder="A generált /addxp parancsok itt jelennek meg..."></textarea>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2025 MCMMO Kalkulátor 💠</p>
+        </footer>
+    </div>
+
+    <!-- 🔔 MODAL DIALOG -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <h2>⚠️ Hiba</h2>
+            <p id="errorMessage">A program valamilyen nem várt hibába ütközött!</p>
+            <button onclick="closeModal()">OK</button>
+        </div>
+    </div>
+</body>
+</html>
